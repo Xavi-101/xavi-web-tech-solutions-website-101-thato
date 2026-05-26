@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Xavi Web Tech Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:#000;color:#fff;font-family:'Instrument Serif',serif;overflow-x:hidden}
+
+/* ── LIQUID GLASS ── */
+.liquid-glass{
+  background:rgba(255,255,255,0.01);
+  background-blend-mode:luminosity;
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  border:none;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,0.1);
+  position:relative;
+  overflow:hidden;
+}
+.liquid-glass::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.15) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.15) 80%,rgba(255,255,255,.45) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+
+/* ── PAGES ── */
+.page{display:none;width:100%;min-height:100svh}
+.page.active{display:flex;flex-direction:column}
+
+/* ── HERO PAGE ── */
+#page-hero{position:relative;overflow:hidden}
+#hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom;opacity:0}
+
+/* ── NAVBAR ── */
+.navbar{position:relative;z-index:20;padding:20px 24px}
+.nav-pill{max-width:64rem;margin:0 auto;padding:12px 20px;border-radius:9999px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#fff;text-decoration:none}
+.nav-links{display:flex;gap:28px;margin-left:28px}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:#fff}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-nav-signup{border-radius:9999px;padding:8px 20px;color:#fff;font-size:14px;font-weight:500;background:rgba(255,255,255,.08);border:none;cursor:pointer;font-family:inherit;transition:background .2s}
+.btn-nav-signup:hover{background:rgba(255,255,255,.15)}
+.btn-nav-login{border-radius:9999px;padding:8px 20px;color:#fff;font-size:14px;font-weight:500;background:none;border:none;cursor:pointer;font-family:inherit;transition:background .2s}
+.btn-nav-login:hover{background:rgba(255,255,255,.05)}
+
+/* ── HERO CONTENT ── */
+.hero-content{position:relative;z-index:10;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;transform:translateY(-8%)}
+.hero-title{font-size:clamp(2.8rem,10vw,7rem);color:#fff;letter-spacing:-0.02em;line-height:1.05;font-family:'Instrument Serif',serif;font-weight:400}
+.hero-title em{font-style:italic}
+.hero-input-wrap{max-width:30rem;width:100%;margin-top:28px;border-radius:9999px;padding:8px 8px 8px 22px;display:flex;align-items:center;gap:10px}
+.hero-input{background:transparent;border:none;outline:none;color:#fff;font-size:14px;flex:1;font-family:inherit;min-width:0}
+.hero-input::placeholder{color:rgba(255,255,255,.4)}
+.hero-submit{background:#fff;border-radius:50%;padding:11px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s}
+.hero-submit:hover{transform:scale(1.06)}
+.hero-subtitle{color:#fff;font-size:14px;line-height:1.7;padding:0 16px;margin-top:18px;max-width:30rem;opacity:.65}
+.btn-manifesto{border-radius:9999px;padding:11px 28px;color:#fff;font-size:14px;font-weight:500;background:none;border:none;cursor:pointer;font-family:inherit;margin-top:20px;transition:background .2s}
+.btn-manifesto:hover{background:rgba(255,255,255,.05)}
+
+/* ── SOCIAL FOOTER ── */
+.social-footer{position:relative;z-index:10;display:flex;justify-content:center;gap:12px;padding-bottom:36px}
+.social-btn{border-radius:50%;padding:14px;background:none;border:none;cursor:pointer;color:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;transition:all .2s;text-decoration:none}
+.social-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+/* ── LANDING PAGE ── */
+#page-landing{flex-direction:column;background:#000}
+.landing-nav{position:sticky;top:0;z-index:50;padding:14px 24px;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.landing-nav-inner{max-width:64rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.landing-logo{font-size:16px;font-weight:600;color:#fff}
+.landing-links{display:flex;gap:24px}
+.landing-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:14px;transition:color .2s;cursor:pointer}
+.landing-links a:hover{color:#fff}
+.btn-logout{background:none;border:1px solid rgba(255,255,255,.15);border-radius:9999px;padding:7px 18px;color:rgba(255,255,255,.6);font-size:13px;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-logout:hover{border-color:rgba(255,255,255,.4);color:#fff}
+
+/* ── SECTIONS (landing) ── */
+.land-section{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.land-section.visible{opacity:1;transform:translateY(0)}
+.section-inner{max-width:64rem;margin:0 auto}
+.section-label{color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.22em;text-transform:uppercase;display:block;margin-bottom:20px}
+.about-heading{font-size:clamp(2rem,5.5vw,4.5rem);color:#fff;line-height:1.1;letter-spacing:-.02em;font-weight:400}
+.about-heading em{font-style:italic;color:rgba(255,255,255,.55)}
+
+/* ── ABOUT ── */
+#about{background:#000;padding:7rem 24px 3rem;overflow:hidden;position:relative}
+#about::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse at top,rgba(255,255,255,.03) 0%,transparent 70%);pointer-events:none}
+
+/* ── FEATURED VIDEO ── */
+#featured{background:#000;padding:2rem 24px 5rem;overflow:hidden}
+.video-container{max-width:64rem;margin:0 auto;border-radius:24px;overflow:hidden;aspect-ratio:16/9;position:relative}
+.video-container video{width:100%;height:100%;object-fit:cover}
+.video-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent,transparent)}
+.video-overlay{position:absolute;bottom:0;left:0;right:0;padding:24px}
+@media(min-width:768px){.video-overlay{padding:40px}}
+.approach-card{border-radius:16px;padding:24px;max-width:28rem}
+@media(min-width:768px){.approach-card{padding:32px}}
+.approach-label{color:rgba(255,255,255,.5);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;display:block}
+.approach-body{color:#fff;font-size:14px;line-height:1.7}
+@media(min-width:768px){.approach-body{font-size:16px}}
+
+/* ── PHILOSOPHY ── */
+#philosophy{background:#000;padding:6rem 24px;overflow:hidden}
+.philosophy-heading{font-size:clamp(2.2rem,6vw,5.5rem);color:#fff;letter-spacing:-.02em;margin-bottom:4rem;line-height:1;font-weight:400}
+.philosophy-heading em{font-style:italic;color:rgba(255,255,255,.4)}
+@media(min-width:768px){.philosophy-heading{margin-bottom:6rem}}
+.phil-grid{display:grid;grid-template-columns:1fr;gap:32px}
+@media(min-width:768px){.phil-grid{grid-template-columns:1fr 1fr;gap:48px}}
+.phil-video-wrap{border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.phil-video-wrap video{width:100%;height:100%;object-fit:cover}
+.phil-text{display:flex;flex-direction:column}
+.phil-block{padding:24px 0}
+.phil-block+.phil-block{border-top:1px solid rgba(255,255,255,.1)}
+@media(min-width:768px){.phil-block{padding:32px 0}}
+.phil-block-label{color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;display:block}
+.phil-block-body{color:rgba(255,255,255,.7);font-size:15px;line-height:1.75}
+@media(min-width:768px){.phil-block-body{font-size:17px}}
+
+/* ── SERVICES ── */
+#services{background:#000;padding:6rem 24px;overflow:hidden;position:relative}
+#services::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:600px;background:radial-gradient(ellipse at center,rgba(255,255,255,.02) 0%,transparent 60%);pointer-events:none}
+.services-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+@media(min-width:768px){.services-header{margin-bottom:56px}}
+.services-title{font-size:clamp(1.8rem,4vw,3.5rem);color:#fff;letter-spacing:-.02em;font-weight:400}
+.services-lbl{color:rgba(255,255,255,.4);font-size:14px;display:none}
+@media(min-width:768px){.services-lbl{display:block}}
+.services-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:768px){.services-grid{grid-template-columns:1fr 1fr;gap:28px}}
+.service-card{border-radius:22px;overflow:hidden;position:relative;transition:transform .3s}
+.service-card:hover{transform:translateY(-4px)}
+.service-card:hover .service-video{transform:scale(1.05)}
+.service-video-wrap{aspect-ratio:16/9;overflow:hidden;position:relative}
+.service-video{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;display:block}
+.service-video-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.4),transparent)}
+.service-body{padding:24px}
+@media(min-width:768px){.service-body{padding:28px}}
+.service-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.service-tag{color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.service-icon{border-radius:50%;padding:7px;display:flex;align-items:center;justify-content:center}
+.service-card-title{color:#fff;font-size:clamp(1rem,2vw,1.3rem);margin-bottom:10px;letter-spacing:-.01em;font-weight:400}
+.service-desc{color:rgba(255,255,255,.5);font-size:14px;line-height:1.7}
+
+/* ── VISION / MISSION ── */
+#vision{background:#000;padding:6rem 24px;border-top:1px solid rgba(255,255,255,.07)}
+.vm-grid{display:grid;grid-template-columns:1fr;gap:28px}
+@media(min-width:768px){.vm-grid{grid-template-columns:1fr 1fr;gap:40px}}
+.vm-card{border-radius:22px;padding:36px}
+@media(min-width:768px){.vm-card{padding:44px}}
+.vm-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;background:rgba(255,255,255,.05)}
+.vm-label{color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;display:block}
+.vm-title{font-size:clamp(1.3rem,2.5vw,2rem);color:#fff;margin-bottom:16px;line-height:1.2;font-weight:400}
+.vm-body{color:rgba(255,255,255,.6);font-size:15px;line-height:1.75}
+
+/* ── CONTACT ── */
+#contact{background:#000;padding:6rem 24px;border-top:1px solid rgba(255,255,255,.07)}
+.contact-heading{font-size:clamp(1.8rem,4.5vw,3.5rem);color:#fff;letter-spacing:-.02em;margin-bottom:14px;font-weight:400}
+.contact-heading em{font-style:italic;color:rgba(255,255,255,.5)}
+.contact-sub{color:rgba(255,255,255,.5);font-size:15px;margin-bottom:48px;max-width:440px;line-height:1.6}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:768px){.contact-grid{grid-template-columns:1fr 1fr;gap:20px}}
+.contact-card{border-radius:20px;padding:24px;display:flex;align-items:flex-start;gap:16px;text-decoration:none;transition:background .2s}
+.contact-card:hover{background:rgba(255,255,255,.04)}
+.contact-card-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,255,255,.05)}
+.contact-card-label{color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;display:block}
+.contact-card-value{color:#fff;font-size:15px;font-weight:400}
+.contact-card-hint{color:rgba(255,255,255,.4);font-size:12px;margin-top:3px}
+.contact-form-wrap{border-radius:22px;padding:36px;margin-top:40px}
+@media(min-width:768px){.contact-form-wrap{padding:44px}}
+.contact-form-title{color:#fff;font-size:1.4rem;margin-bottom:28px;font-weight:400}
+.form-row{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+@media(min-width:768px){.form-row.two-col{grid-template-columns:1fr 1fr}}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.form-label{color:rgba(255,255,255,.45);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.form-input,.form-textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;color:#fff;font-family:inherit;font-size:14px;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(255,255,255,.28)}
+.form-input:focus,.form-textarea:focus{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.06)}
+.form-textarea{resize:vertical;min-height:110px}
+.btn-send{border-radius:9999px;padding:13px 36px;background:#fff;color:#000;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:inherit;margin-top:14px;transition:opacity .2s,transform .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-send:hover{opacity:.88;transform:scale(1.02)}
+.btn-send:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.form-status{margin-top:10px;font-size:13px;display:none}
+.form-status.success{color:rgba(100,255,150,.85);display:block}
+.form-status.error{color:rgba(255,100,100,.85);display:block}
+
+/* ── FOOTER ── */
+footer{background:#000;padding:2.5rem 24px;border-top:1px solid rgba(255,255,255,.07)}
+.footer-inner{max-width:64rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+@media(min-width:768px){.footer-inner{flex-direction:row;justify-content:space-between;text-align:left}}
+.footer-logo{font-size:1.1rem;font-weight:600;color:#fff}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.footer-links a{color:rgba(255,255,255,.38);font-size:13px;text-decoration:none;transition:color .2s;cursor:pointer}
+.footer-links a:hover{color:#fff}
+.footer-copy{color:rgba(255,255,255,.28);font-size:13px}
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:24px}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{border-radius:24px;padding:36px;max-width:420px;width:100%;position:relative;background:rgba(12,12,12,.97);border:1px solid rgba(255,255,255,.13)}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;color:rgba(255,255,255,.45);cursor:pointer;padding:8px;border-radius:8px;font-size:18px;line-height:1;transition:color .2s}
+.modal-close:hover{color:#fff}
+.modal-title{font-size:1.7rem;color:#fff;margin-bottom:6px;font-weight:400}
+.modal-sub{color:rgba(255,255,255,.45);font-size:13px;margin-bottom:28px;line-height:1.5}
+.modal-status{font-size:13px;margin-top:10px;display:none;line-height:1.5}
+.modal-status.success{color:rgba(100,255,150,.85);display:block}
+.modal-status.error{color:rgba(255,100,100,.85);display:block}
+.modal-switch{color:rgba(255,255,255,.45);font-size:13px;margin-top:16px;text-align:center}
+.modal-switch button{background:none;border:none;color:rgba(255,255,255,.75);cursor:pointer;font-family:inherit;font-size:13px;text-decoration:underline;padding:0}
+.modal-switch button:hover{color:#fff}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,.3);border-top-color:#000;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:767px){
+  .nav-links,.services-lbl{display:none}
+  .hero-title{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 1 — HERO (shown on first load)
+══════════════════════════════════════════════════ -->
+<div id="page-hero" class="page active">
+  <video id="hero-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4" muted playsinline preload="auto"></video>
+
+  <nav class="navbar">
+    <div class="nav-pill liquid-glass">
+      <div style="display:flex;align-items:center">
+        <div class="nav-logo">
+          <svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Xavi Web Tech
+        </div>
+        <div class="nav-links">
+          <a onclick="showLanding();smoothTo('about')">Services</a>
+          <a onclick="showLanding();smoothTo('vision')">About</a>
+          <a onclick="showLanding();smoothTo('contact')">Contact</a>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="btn-nav-signup" onclick="openSignup()">Sign Up</button>
+        <button class="btn-nav-login liquid-glass" onclick="openLogin()">Login</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <h1 class="hero-title">Build it then <em>right.</em></h1>
+    <div class="hero-input-wrap liquid-glass">
+      <input class="hero-input" id="hero-email" type="email" placeholder="Enter your email to subscribe"/>
+      <button class="hero-submit" onclick="subscribeEmail()" aria-label="Subscribe">
+        <svg width="18" height="18" fill="none" stroke="black" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+    <p class="hero-subtitle">Stay updated with the latest from Xavi Web Tech Solutions. Subscribe and never miss a beat on cutting-edge digital innovation.</p>
+    <button class="btn-manifesto liquid-glass" onclick="showLanding()">Explore our work ↓</button>
+  </div>
+
+  <div class="social-footer">
+    <a class="social-btn liquid-glass" href="https://www.instagram.com/thato_xavi_06" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 2 — LANDING (shown after login / signup / explore)
+══════════════════════════════════════════════════ -->
+<div id="page-landing" class="page">
+
+  <!-- Sticky nav -->
+  <nav class="landing-nav">
+    <div class="landing-nav-inner">
+      <span class="landing-logo">Xavi Web Tech Solutions</span>
+      <div class="landing-links">
+        <a onclick="smoothTo('about')">About</a>
+        <a onclick="smoothTo('services')">Services</a>
+        <a onclick="smoothTo('vision')">Vision</a>
+        <a onclick="smoothTo('contact')">Contact</a>
+      </div>
+      <button class="btn-logout" onclick="logout()">← Back</button>
+    </div>
+  </nav>
+
+  <!-- ABOUT -->
+  <section id="about" class="land-section">
+    <div style="background:#000;padding:6rem 24px 3rem;overflow:hidden;position:relative">
+      <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse at top,rgba(255,255,255,.03) 0%,transparent 70%);pointer-events:none"></div>
+      <div class="section-inner">
+        <span class="section-label">About Us</span>
+        <h2 class="about-heading">Pioneering <em>ideas</em> for<br class="br-desk"/> minds that <em>create, build,</em> and <em>inspire.</em></h2>
+        <p style="color:rgba(255,255,255,.5);font-size:16px;line-height:1.75;margin-top:28px;max-width:600px">Xavi Web Tech Solutions is a Johannesburg-based digital agency built on one belief: technology should serve people, not the other way around. We design, build, and scale web experiences that move businesses forward — with clarity, craft, and conviction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED VIDEO -->
+  <section id="featured" class="land-section" style="background:#000;padding:0 24px 5rem;overflow:hidden">
+    <div class="section-inner">
+      <div class="video-container">
+        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260402_054547_9875cfc5-155a-4229-8ec8-b7ba7125cbf8.mp4" muted autoplay loop playsinline preload="auto"></video>
+        <div class="video-gradient"></div>
+        <div class="video-overlay">
+          <div class="approach-card liquid-glass">
+            <span class="approach-label">Our Approach</span>
+            <p class="approach-body">We believe in the power of curiosity-driven exploration. Every project starts with a question, and every answer opens a new door to innovation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section id="philosophy" class="land-section" style="background:#000;padding:5rem 24px;overflow:hidden">
+    <div class="section-inner">
+      <h2 class="philosophy-heading">Innovation <em>×</em> Vision</h2>
+      <div class="phil-grid">
+        <div class="phil-video-wrap">
+          <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4" muted autoplay loop playsinline preload="auto"></video>
+        </div>
+        <div class="phil-text">
+          <div class="phil-block">
+            <span class="phil-block-label">Choose your space</span>
+            <p class="phil-block-body">Every meaningful breakthrough begins at the intersection of disciplined strategy and remarkable creative vision. We operate at that crossroads, turning bold thinking into tangible outcomes that move people and reshape industries.</p>
+          </div>
+          <div class="phil-block">
+            <span class="phil-block-label">Shape the future</span>
+            <p class="phil-block-body">We believe the best work emerges when curiosity meets conviction. Our process is designed to uncover hidden opportunities and translate them into experiences that resonate long after the first impression.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="land-section" style="background:#000;padding:5rem 24px;overflow:hidden;position:relative">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:600px;background:radial-gradient(ellipse at center,rgba(255,255,255,.02) 0%,transparent 60%);pointer-events:none"></div>
+    <div class="section-inner">
+      <div class="services-header">
+        <h2 class="services-title">What we do</h2>
+        <span class="services-lbl">Our services</span>
+      </div>
+      <div class="services-grid">
+        <div class="service-card liquid-glass">
+          <div class="service-video-wrap">
+            <video class="service-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" muted autoplay loop playsinline preload="auto"></video>
+            <div class="service-video-gradient"></div>
+          </div>
+          <div class="service-body">
+            <div class="service-top">
+              <span class="service-tag">Strategy</span>
+              <div class="service-icon liquid-glass"><svg width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+            </div>
+            <h3 class="service-card-title">Research & Insight</h3>
+            <p class="service-desc">We dig deep into data, culture, and human behavior to surface the insights that drive meaningful, lasting change.</p>
+          </div>
+        </div>
+        <div class="service-card liquid-glass">
+          <div class="service-video-wrap">
+            <video class="service-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4" muted autoplay loop playsinline preload="auto"></video>
+            <div class="service-video-gradient"></div>
+          </div>
+          <div class="service-body">
+            <div class="service-top">
+              <span class="service-tag">Craft</span>
+              <div class="service-icon liquid-glass"><svg width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+            </div>
+            <h3 class="service-card-title">Design & Execution</h3>
+            <p class="service-desc">From concept to launch, we obsess over every detail to deliver experiences that feel effortless and look extraordinary.</p>
+          </div>
+        </div>
+        <div class="service-card liquid-glass">
+          <div class="service-video-wrap" style="background:rgba(255,255,255,.03);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+            <svg width="44" height="44" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="service-body">
+            <div class="service-top">
+              <span class="service-tag">Development</span>
+              <div class="service-icon liquid-glass"><svg width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+            </div>
+            <h3 class="service-card-title">Web Development</h3>
+            <p class="service-desc">Custom-built websites and web apps using modern technology stacks — fast, scalable, and designed to convert visitors into clients.</p>
+          </div>
+        </div>
+        <div class="service-card liquid-glass">
+          <div class="service-video-wrap" style="background:rgba(255,255,255,.03);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+            <svg width="44" height="44" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="service-body">
+            <div class="service-top">
+              <span class="service-tag">Growth</span>
+              <div class="service-icon liquid-glass"><svg width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+            </div>
+            <h3 class="service-card-title">Digital Marketing</h3>
+            <p class="service-desc">SEO, social media strategy, and content marketing that builds your brand presence and drives measurable business growth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION & MISSION -->
+  <section id="vision" class="land-section" style="background:#000;padding:5rem 24px;border-top:1px solid rgba(255,255,255,.07)">
+    <div class="section-inner">
+      <span class="section-label">Our Purpose</span>
+      <h2 class="about-heading" style="margin-bottom:44px">Where we're <em>headed.</em></h2>
+      <div class="vm-grid">
+        <div class="vm-card liquid-glass">
+          <div class="vm-icon"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg></div>
+          <span class="vm-label">Our Vision</span>
+          <h3 class="vm-title">To be Africa's most trusted digital partner</h3>
+          <p class="vm-body">We envision a future where every South African business — from Soweto startups to Sandton corporates — has access to world-class web technology. Our goal is to democratise digital excellence across the continent, one powerful website at a time.</p>
+        </div>
+        <div class="vm-card liquid-glass">
+          <div class="vm-icon"><svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <span class="vm-label">Our Mission</span>
+          <h3 class="vm-title">Craft digital solutions that matter</h3>
+          <p class="vm-body">We build purposeful, human-centred web experiences that solve real problems. Through strategic thinking, clean code, and bold design, we help businesses grow online with confidence — delivering results that outlast trends and exceed expectations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="land-section" style="background:#000;padding:5rem 24px;border-top:1px solid rgba(255,255,255,.07)">
+    <div class="section-inner">
+      <span class="section-label">Get in Touch</span>
+      <h2 class="contact-heading">Let's build something <em>great.</em></h2>
+      <p class="contact-sub">Ready to take your digital presence to the next level? Reach out — we'd love to hear from you.</p>
+      <div class="contact-grid">
+        <a class="contact-card liquid-glass" href="tel:+27734181845">
+          <div class="contact-card-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div>
+            <span class="contact-card-label">Phone</span>
+            <p class="contact-card-value">073 418 1845</p>
+            <p class="contact-card-hint">Mon–Fri, 8am–6pm SAST</p>
+          </div>
+        </a>
+        <a class="contact-card liquid-glass" href="mailto:mosomethato7@gmail.com">
+          <div class="contact-card-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <span class="contact-card-label">Email</span>
+            <p class="contact-card-value">mosomethato7@gmail.com</p>
+            <p class="contact-card-hint">We reply within 24 hours</p>
+          </div>
+        </a>
+        <a class="contact-card liquid-glass" href="https://www.instagram.com/thato_xavi_06" target="_blank" rel="noopener">
+          <div class="contact-card-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="white" stroke="none"/></svg></div>
+          <div>
+            <span class="contact-card-label">Instagram</span>
+            <p class="contact-card-value">@thato_xavi_06</p>
+            <p class="contact-card-hint">Follow for updates & behind the scenes</p>
+          </div>
+        </a>
+        <div class="contact-card liquid-glass" style="cursor:default">
+          <div class="contact-card-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <span class="contact-card-label">Location</span>
+            <p class="contact-card-value">Braamfisherville Phase 2</p>
+            <p class="contact-card-hint">Ubunye Drive, Johannesburg</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="contact-form-wrap liquid-glass">
+        <h3 class="contact-form-title">Send us a message</h3>
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input class="form-input" id="cf-name" type="text" placeholder="Your full name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" id="cf-email" type="email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input class="form-input" id="cf-subject" type="text" placeholder="What can we help with?"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" id="cf-message" placeholder="Tell us about your project..."></textarea>
+          </div>
+        </div>
+        <button class="btn-send" id="cf-btn" onclick="sendContactForm()">
+          Send Message
+          <svg width="15" height="15" fill="none" stroke="black" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+        <p class="form-status" id="cf-status"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Xavi Web Tech Solutions</div>
+      <div class="footer-links">
+        <a onclick="smoothTo('services')">Services</a>
+        <a onclick="smoothTo('vision')">About</a>
+        <a onclick="smoothTo('contact')">Contact</a>
+        <a href="https://www.instagram.com/thato_xavi_06" target="_blank">Instagram</a>
+      </div>
+      <p class="footer-copy">© 2026 Xavi Web Tech Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+</div><!-- /page-landing -->
+
+
+<!-- ══ LOGIN MODAL ══ -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login-modal')" aria-label="Close">✕</button>
+    <h2 class="modal-title">Welcome back</h2>
+    <p class="modal-sub">Sign in to your Xavi Web Tech account</p>
+    <div class="form-group" style="margin-bottom:14px">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="login-email" type="email" placeholder="your@email.com"/>
+    </div>
+    <div class="form-group" style="margin-bottom:22px">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="login-pass" type="password" placeholder="••••••••"/>
+    </div>
+    <button class="btn-send" id="login-btn" style="width:100%;justify-content:center" onclick="submitLogin()">Login</button>
+    <p class="modal-status" id="login-status"></p>
+    <p class="modal-switch">Don't have an account? <button onclick="switchToSignup()">Sign up</button></p>
+  </div>
+</div>
+
+<!-- ══ SIGNUP MODAL ══ -->
+<div class="modal-overlay" id="signup-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup-modal')" aria-label="Close">✕</button>
+    <h2 class="modal-title">Create account</h2>
+    <p class="modal-sub">Join Xavi Web Tech Solutions today</p>
+    <div class="form-group" style="margin-bottom:14px">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" id="signup-name" type="text" placeholder="Your full name"/>
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="signup-email" type="email" placeholder="your@email.com"/>
+    </div>
+    <div class="form-group" style="margin-bottom:22px">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="signup-pass" type="password" placeholder="Choose a password"/>
+    </div>
+    <button class="btn-send" id="signup-btn" style="width:100%;justify-content:center" onclick="submitSignup()">Create Account</button>
+    <p class="modal-status" id="signup-status"></p>
+    <p class="modal-switch">Already have an account? <button onclick="switchToLogin()">Login</button></p>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ─────────────────────────────────────────────────────────────────
+// Point this to your deployed backend URL once live.
+// While running locally: keep as http://localhost:3001
+const API_BASE = 'http://localhost:3001';
+
+// ── PAGE SWITCHING ──────────────────────────────────────────────────────────
+function showLanding() {
+  document.getElementById('page-hero').classList.remove('active');
+  document.getElementById('page-landing').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  initScrollObserver();
+}
+function logout() {
+  document.getElementById('page-landing').classList.remove('active');
+  document.getElementById('page-hero').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ── SMOOTH SCROLL ───────────────────────────────────────────────────────────
+function smoothTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  // small delay lets page-switch render first
+  setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+}
+
+// ── SCROLL REVEAL ───────────────────────────────────────────────────────────
+let scrollObserver = null;
+function initScrollObserver() {
+  if (scrollObserver) scrollObserver.disconnect();
+  scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.land-section').forEach(s => scrollObserver.observe(s));
+}
+
+// ── HERO VIDEO ──────────────────────────────────────────────────────────────
+(function(){
+  const v = document.getElementById('hero-video');
+  let anim = null;
+  function fade(from, to, ms, cb) {
+    if (anim) cancelAnimationFrame(anim);
+    const t0 = performance.now();
+    (function step(now){
+      const p = Math.min((now-t0)/ms, 1);
+      v.style.opacity = from + (to-from)*p;
+      if (p < 1) anim = requestAnimationFrame(step);
+      else if (cb) cb();
+    })(t0);
+  }
+  v.addEventListener('canplay', function h(){ v.removeEventListener('canplay',h); v.play().catch(()=>{}); fade(0,1,500); });
+  v.addEventListener('timeupdate', ()=>{ if (v.duration && (v.duration-v.currentTime)<=0.55) fade(+v.style.opacity||1,0,500); });
+  v.addEventListener('ended', ()=>{ v.style.opacity=0; setTimeout(()=>{ v.currentTime=0; v.play().catch(()=>{}); fade(0,1,500); },100); });
+})();
+
+// ── MODAL HELPERS ───────────────────────────────────────────────────────────
+function openLogin()  { document.getElementById('login-modal').classList.add('open');  document.body.style.overflow='hidden'; }
+function openSignup() { document.getElementById('signup-modal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+function switchToSignup(){ closeModal('login-modal'); openSignup(); }
+function switchToLogin(){ closeModal('signup-modal'); openLogin(); }
+['login-modal','signup-modal'].forEach(id=>{
+  document.getElementById(id).addEventListener('click', function(e){ if(e.target===this) closeModal(id); });
+});
+
+// ── API CALL WRAPPER ────────────────────────────────────────────────────────
+async function apiPost(path, data) {
+  const r = await fetch(API_BASE + path, {
+    method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
+  });
+  return r.json();
+}
+
+// ── SIGN UP ─────────────────────────────────────────────────────────────────
+async function submitSignup(){
+  const name  = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass  = document.getElementById('signup-pass').value;
+  const status = document.getElementById('signup-status');
+  const btn    = document.getElementById('signup-btn');
+  if (!name||!email||!pass){ status.textContent='Please fill in all fields.'; status.className='modal-status error'; return; }
+
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Creating account...';
+  status.className='modal-status'; status.style.display='none';
+
+  // Save to localStorage (simple local persistence)
+  const users = JSON.parse(localStorage.getItem('xwt_users')||'[]');
+  if (users.find(u=>u.email===email)){ status.textContent='This email is already registered. Please login.'; status.className='modal-status error'; btn.disabled=false; btn.innerHTML='Create Account'; return; }
+  users.push({name, email, pass, created: new Date().toISOString()});
+  localStorage.setItem('xwt_users', JSON.stringify(users));
+  localStorage.setItem('xwt_current', JSON.stringify({name, email}));
+
+  // Notify owner via backend
+  try { await apiPost('/api/signup', {name, email, password: pass}); } catch(e){}
+
+  status.textContent='✓ Account created! Welcome, '+name+'!'; status.className='modal-status success';
+  setTimeout(()=>{ closeModal('signup-modal'); showLanding(); }, 1200);
+  btn.disabled=false; btn.innerHTML='Create Account';
+}
+
+// ── LOGIN ───────────────────────────────────────────────────────────────────
+async function submitLogin(){
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const status = document.getElementById('login-status');
+  const btn    = document.getElementById('login-btn');
+  if (!email||!pass){ status.textContent='Please enter your email and password.'; status.className='modal-status error'; return; }
+
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Signing in...';
+
+  // Check local users
+  const users = JSON.parse(localStorage.getItem('xwt_users')||'[]');
+  const user = users.find(u=>u.email===email && u.pass===pass);
+  if (!user){ status.textContent='Incorrect email or password.'; status.className='modal-status error'; btn.disabled=false; btn.innerHTML='Login'; return; }
+  localStorage.setItem('xwt_current', JSON.stringify({name:user.name, email:user.email}));
+
+  // Notify owner
+  try { await apiPost('/api/login', {email, password: pass}); } catch(e){}
+
+  status.textContent='✓ Welcome back, '+user.name+'!'; status.className='modal-status success';
+  setTimeout(()=>{ closeModal('login-modal'); showLanding(); }, 1000);
+  btn.disabled=false; btn.innerHTML='Login';
+}
+
+// ── CONTACT FORM ─────────────────────────────────────────────────────────────
+async function sendContactForm(){
+  const name    = document.getElementById('cf-name').value.trim();
+  const email   = document.getElementById('cf-email').value.trim();
+  const subject = document.getElementById('cf-subject').value.trim();
+  const message = document.getElementById('cf-message').value.trim();
+  const status  = document.getElementById('cf-status');
+  const btn     = document.getElementById('cf-btn');
+  if (!name||!email||!message){ status.textContent='Please fill in your name, email, and message.'; status.className='form-status error'; return; }
+
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Sending...';
+  status.className='form-status'; status.style.display='none';
+
+  try {
+    const res = await apiPost('/api/contact', {name, email, subject, message});
+    if (res.ok){
+      status.textContent='✓ Message sent! We\'ll be in touch within 24 hours.';
+      status.className='form-status success';
+      ['cf-name','cf-email','cf-subject','cf-message'].forEach(id=>document.getElementById(id).value='');
+    } else {
+      throw new Error(res.error||'Failed');
+    }
+  } catch(e){
+    // Fallback: open email client
+    const s2 = encodeURIComponent('Xavi Web Tech Enquiry: '+(subject||'New Message'));
+    const b2 = encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nSubject: '+(subject||'—')+'\n\nMessage:\n'+message);
+    window.location.href='mailto:mosomethato7@gmail.com?subject='+s2+'&body='+b2;
+    status.textContent='✓ Opening your email client with the message pre-filled.';
+    status.className='form-status success';
+  }
+  btn.disabled=false;
+  btn.innerHTML='Send Message <svg width="15" height="15" fill="none" stroke="black" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+}
+
+// ── SUBSCRIBE ────────────────────────────────────────────────────────────────
+async function subscribeEmail(){
+  const emailEl = document.getElementById('hero-email');
+  const email = emailEl.value.trim();
+  if (!email||!email.includes('@')) return;
+  try { await apiPost('/api/subscribe', {email}); } catch(e){}
+  emailEl.value=''; emailEl.placeholder='✓ Subscribed — thank you!';
+}
+
+// ── ENTER KEY SHORTCUTS ──────────────────────────────────────────────────────
+document.getElementById('hero-email').addEventListener('keydown', e=>{ if(e.key==='Enter') subscribeEmail(); });
+document.getElementById('login-pass').addEventListener('keydown', e=>{ if(e.key==='Enter') submitLogin(); });
+document.getElementById('signup-pass').addEventListener('keydown', e=>{ if(e.key==='Enter') submitSignup(); });
+</script>
+</body>
+</html>
